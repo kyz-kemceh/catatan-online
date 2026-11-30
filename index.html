@@ -869,6 +869,7 @@ button:active {
 </head>
 <body>
 <header>
+   <main>
   <div class="header-inner">
 
     <div class="brand">
@@ -894,7 +895,6 @@ button:active {
 
   </div>
 </header>
-  </main>
 <div id="status">Memuat...</div>
 <div id="login" class="login-panel">
 
@@ -994,7 +994,6 @@ button:active {
    <button class="danger full" onclick="logout()">Keluar dari Akun</button>  
 </div>  
 <div class="footer">Designed with <span>✦</span> Jack</div>  
-</main>
 <script>
 const SUPABASE_URL="https://rqjfekjvbrhsiwhmzwsb.supabase.co";
 const SUPABASE_KEY="sb_publishable_HT_sp5dadZB_8CTGKdl4hw_yb07PgCi";
@@ -1022,11 +1021,13 @@ function openAdminPage(){
   updateSimulationCount();
 }
 function closeAdminPage(){
+  sessionStorage.removeItem("lastPage");
 
   document.getElementById("adminPage").style.display = "none";
-
   document.querySelector("header").style.display = "flex";
   document.getElementById("app").style.display = "block";
+
+  loadNotes();
 }
 async function checkUser(){
   const {data:{session}} = await db.auth.getSession();
@@ -1153,7 +1154,15 @@ if(pw!==confirmPw)return alert("Konfirmasi password tidak sama.");
 const {error}=await db.auth.updateUser({password:pw});if(error)return alert(error.message);
 alert("Password berhasil diubah!");recoveryMode=false;showPage();
 }
-async function logout(){await db.auth.signOut();currentUser=null;cancelEdit();showPage();}
+async function logout(){
+  sessionStorage.removeItem("lastPage");
+
+  await db.auth.signOut();
+
+  currentUser = null;
+  cancelEdit();
+  showPage();
+}
 async function loadNotes(){
   const {data,error}=await db.from("notes").select("*").order("created_at",{ascending:false});
 
@@ -1630,10 +1639,7 @@ function renderAdminData(){
   }
 }
 
-initAdminButton();
-  checkUser();
 </script>
-  </div>
 <!-- HALAMAN ADMIN -->
 <div id="adminPage" style="display:none;padding:15px">
   <div class="card">
@@ -1729,7 +1735,7 @@ initAdminButton();
   </div>
 </div>
   <div id="adminPanel">
-
+  </main>
 <script>
 function getSimulationInput() {
   return document.getElementById("adminListInput");
