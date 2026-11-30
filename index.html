@@ -1155,21 +1155,77 @@ alert("Password berhasil diubah!");recoveryMode=false;showPage();
 }
 async function logout(){await db.auth.signOut();currentUser=null;cancelEdit();showPage();}
 async function loadNotes(){
-const {data,error}=await db.from("notes").select("*").order("created_at",{ascending:false});
-if(error)return alert("Gagal memuat catatan: "+error.message);
-const area=document.getElementById("notes");area.innerHTML="";
-if(!data||!data.length){area.innerHTML='<div class="card empty">✦<br><br>Belum ada catatan.<br>Mulai tulis catatan pertamamu.</div>';return;}
-data.forEach(note=>{
-const box=document.createElement("div");box.className="card note-card";
-const h=document.createElement("h3");h.className="note-title";h.textContent=note.title||"(Tanpa judul)";
-const p=document.createElement("div");p.className="note";p.textContent=note.content||"";
-const date=document.createElement("div");date.className="note-date";date.textContent=note.created_at?new Date(note.created_at).toLocaleString("id-ID"):"";
-const actions=document.createElement("div");actions.className="note-actions";
-const edit=document.createElement("button");edit.textContent="✎ Edit";edit.className="secondary";edit.onclick=()=>editNote(note);
-const del=document.createElement("button");del.textContent="✕ Hapus";del.className="danger";del.onclick=()=>deleteNote(note.id);
-actions.append(edit,del);box.append(h,p,date,actions);area.appendChild(box);
-});
+  const {data,error}=await db.from("notes").select("*").order("created_at",{ascending:false});
+
+  if(error)return alert("Gagal memuat catatan: "+error.message);
+
+  const area=document.getElementById("notes");
+  area.innerHTML="";
+
+  if(!data||!data.length){
+    area.innerHTML='<div class="card empty">✦<br><br>Belum ada catatan.<br>Mulai tulis catatan pertamamu.</div>';
+    return;
+  }
+
+  data.forEach(note=>{
+    const box=document.createElement("div");
+    box.className="card note-card";
+
+    const h=document.createElement("h3");
+    h.className="note-title";
+    h.textContent=note.title||"(Tanpa judul)";
+
+    const p=document.createElement("div");
+    p.className="note";
+    p.textContent=note.content||"";
+
+    const date=document.createElement("div");
+    date.className="note-date";
+    date.textContent=note.created_at?new Date(note.created_at).toLocaleString("id-ID"):"";
+
+    const actions=document.createElement("div");
+    actions.className="note-actions";
+
+    const copy=document.createElement("button");
+    copy.textContent="📋 Salin";
+    copy.className="secondary";
+    copy.onclick=()=>copyNote(note);
+
+    const edit=document.createElement("button");
+    edit.textContent="✎ Edit";
+    edit.className="secondary";
+    edit.onclick=()=>editNote(note);
+
+    const del=document.createElement("button");
+    del.textContent="✕ Hapus";
+    del.className="danger";
+    del.onclick=()=>deleteNote(note.id);
+
+    actions.append(copy,edit,del);
+    box.append(h,p,date,actions);
+    area.appendChild(box);
+  });
 }
+   async function copyNote(note){
+  const text = (note.title ? note.title + "\n\n" : "") + (note.content || "");
+
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("Catatan berhasil disalin!");
+  }catch(error){
+    const textarea=document.createElement("textarea");
+    textarea.value=text;
+    textarea.style.position="fixed";
+    textarea.style.opacity="0";
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    document.execCommand("copy");
+    textarea.remove();
+
+    alert("Catatan berhasil disalin!");
+  }
+   }
 async function saveNote(){
 const title=document.getElementById("title").value.trim(),content=document.getElementById("content").value.trim();
 if(!title&&!content)return alert("Catatan masih kosong.");
