@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Gmail Tools — Jack</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+
+/* =================================
+   JACK — LIQUID GLASS UI
+   COMPLETE WEBSITE THEME
+================================= */
+
+:root {
+  --bg: #060912;
+  --text: #f4f7ff;
+  --muted: #98a5bd;
+  --blue: #60a5fa;
+  --purple: #a78bfa;
+  --border: rgba(255,255,255,.13);
+  --glass: rgba(255,255,255,.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Arial, sans-serif;
+
+  background:
+    radial-gradient(ellipse at 0% 0%, #153d7855, transparent 45%),
+    radial-gradient(ellipse at 100% 10%, #48317b44, transparent 40%),
+    radial-gradient(ellipse at 50% 100%, #103b6850, transparent 55%),
+    #060912;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* BACKGROUND LIGHT */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 45px 45px;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 13px 16px;
+  background: rgba(8,12,22,.65);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+
+  background: linear-gradient(
+    135deg,
+    rgba(96,165,250,.3),
+    rgba(167,139,250,.3)
+  );
+
+  border: 1px solid rgba(255,255,255,.2);
+
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.25),
+    0 0 25px rgba(96,165,250,.13);
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #f5f7ff;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.creator {
+  margin-left: auto;
+  text-align: right;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.creator small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #8390a8;
+}
+
+.creator strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #c5d8ff;
+}
+
+#adminButtonBox {
+  display: none;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 13px !important;
+  background: rgba(96,165,250,.12) !important;
+  color: #bfdbfe !important;
+  border: 1px solid rgba(96,165,250,.3) !important;
+}
+
+/* MAIN WIDTH */
+
+main {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  padding: 25px 15px 55px;
+}
+
+#status {
+  text-align: center;
+  color: var(--muted);
+  padding: 18px;
+}
+
+
+/* ===== CLEAN DASHBOARD CARDS ===== */
+
+.card {
+  position: relative;
+  overflow: hidden;
+
+  background: #111827;
+  border: 1px solid #253248;
+  border-radius: 17px;
+
+  padding: 19px;
+  margin-bottom: 15px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+.card::before {
+  display: none;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.description {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+#app .merge-card {
+  background: #111827;
+  border: 1px solid #253248;
+}
+
+#app .mode-button {
+  flex: 1;
+  border-radius: 10px;
+  padding: 11px 8px;
+}
+
+#app .mode-button.active {
+  background: #347ff0;
+  border-color: #347ff0;
+  color: white;
+}
+
+#app #notes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#app #notes .card {
+  margin-bottom: 0;
+}
+
+#app input,
+#app textarea {
+  background: #0b1220;
+  border: 1px solid #29364b;
+  border-radius: 11px;
+  color: #f1f5f9;
+}
+
+#app button {
+  border-radius: 11px;
+}
+
+#app .primary {
+  background: #347ff0;
+  border: 1px solid #347ff0;
+  color: white;
+}
+
+#app .secondary {
+  background: #1b2638;
+  border: 1px solid #2c3b52;
+  color: #dbeafe;
+}
+
+#app .danger {
+  background: #2b171d;
+  border: 1px solid #5a2935;
+  color: #fda4af;
+}
+
+
+/* INPUTS */
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px 15px;
+  margin: 7px 0;
+
+  color: #f4f7ff;
+  background: rgba(4,8,17,.42);
+
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+
+  font-size: 14px;
+  outline: none;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition: .2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #718096;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(96,165,250,.5);
+  box-shadow: 0 0 0 3px rgba(96,165,250,.09);
+  background: rgba(20,35,58,.4);
+}
+
+textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+/* BUTTONS */
+
+button {
+  padding: 13px 16px;
+  margin: 5px 3px;
+
+  color: #eaf2ff;
+  font-size: 13px;
+  font-weight: 650;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+
+  cursor: pointer;
+
+  background: rgba(255,255,255,.06);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  transition: .2s ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.primary {
+  background: linear-gradient(
+    135deg,
+    #287bd9,
+    #438ff6
+  );
+
+  color: white;
+  border: 1px solid rgba(147,197,253,.4);
+
+  box-shadow:
+    0 7px 22px rgba(37,99,235,.22),
+    inset 0 1px rgba(255,255,255,.2);
+}
+
+.primary:hover {
+  box-shadow: 0 8px 28px rgba(59,130,246,.35);
+}
+
+.secondary {
+  background: rgba(255,255,255,.055);
+  color: #dbe7fa;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.danger {
+  background: rgba(239,68,68,.09);
+  color: #fca5a5;
+  border: 1px solid rgba(248,113,113,.22);
+}
+
+.full {
+  width: 100%;
+  margin: 7px 0;
+}
+
+/* ===== SIMPLE LOGIN ===== */
+
+#login.login-panel {
+  width: calc(100% - 32px);
+  max-width: 390px;
+  margin: 45px auto;
+  padding: 25px;
+
+  background: #111827;
+  border: 1px solid #263246;
+  border-radius: 18px;
+
+  box-shadow: 0 18px 50px rgba(0,0,0,.28);
+}
+
+#login h2 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 750;
+  color: #f8fafc;
+}
+
+#login .login-description {
+  margin: 8px 0 25px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+#login .login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+#login .login-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #9caec5;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+#login .login-field input {
+  width: 100%;
+  height: 49px;
+  margin: 0;
+  padding: 0 14px;
+
+  background: #0b1220;
+  color: white;
+
+  border: 1px solid #29364b;
+  border-radius: 11px;
+  font-size: 14px;
+}
+
+#login .login-field input:focus {
+  border-color: #438ff6;
+  box-shadow: 0 0 0 2px #438ff622;
+}
+
+#login .login-main-button {
+  width: 100%;
+  height: 49px;
+  margin: 20px 0 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #347ff0;
+  color: white;
+  border: none;
+  border-radius: 11px;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#login .login-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+#login .login-create-button,
+#login .login-forgot-button {
+  margin: 0;
+  padding: 5px 0;
+  background: transparent;
+  border: none;
+  color: #9eb5d5;
+  font-size: 12px;
+}
+
+@media(max-width:480px) {
+  #login.login-panel {
+    margin: 28px auto;
+    padding: 22px;
+  }
+}
+
+/* SIGNUP & RESET */
+
+#signupBox,
+#resetBox {
+  width: calc(100% - 30px);
+  max-width: 440px;
+  margin: 30px auto;
+}
+
+/* DASHBOARD */
+
+
+/* ===== DASHBOARD LAYOUT CLEAN ===== */
+
+#app {
+  display: none;
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  padding: 20px 14px 40px;
+}
+
+/* Semua card dashboard */
+#app > .card {
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 20px;
+  border-radius: 17px;
+  background: #111827;
+  border: 1px solid #263449;
+  box-shadow: 0 8px 25px rgba(0,0,0,.16);
+}
+
+/* Area tulis catatan */
+#app #title {
+  margin: 8px 0 12px;
+}
+
+#app #content {
+  min-height: 160px;
+  margin-bottom: 12px;
+}
+
+/* Tombol editor */
+#app > .card:first-child button {
+  min-height: 43px;
+}
+
+/* Card generator */
+#app .merge-card {
+  background: #111827;
+  border: 1px solid #263449;
+  border-radius: 17px;
+}
+
+/* Mode generator */
+#app .mode-button {
+  min-height: 43px;
+  padding: 10px;
+  margin: 0;
+  flex: 1;
+  border-radius: 11px;
+}
+
+/* Pilihan jumlah */
+#freeOptions button,
+#customOptions button {
+  min-width: 55px;
+  min-height: 43px;
+  margin: 3px 0;
+}
+
+/* Jarak area pilihan */
+#freeOptions,
+#customOptions {
+  padding-top: 8px;
+}
+
+/* Tombol generator */
+#freeGenerateButtons button,
+#customGenerateButtons button {
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+/* Card gabungkan data */
+#app .merge-card > button {
+  min-height: 44px;
+}
+
+/* Hasil gabungan */
+#mergeResult {
+  padding-top: 12px;
+}
+
+/* Daftar catatan */
+#app #notes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+#app #notes > .card {
+  margin: 0;
+  padding: 17px;
+  border-radius: 15px;
+}
+
+/* Tombol hapus & logout */
+#app > .danger {
+  min-height: 44px;
+  margin: 7px 0;
+}
+
+/* MOBILE */
+@media(max-width:480px) {
+
+  #app {
+    padding: 13px 11px 28px;
+  }
+
+  #app > .card {
+    padding: 16px;
+    margin-bottom: 13px;
+    border-radius: 15px;
+  }
+
+  #app #content {
+    min-height: 135px;
+  }
+
+  #app .mode-button {
+    font-size: 12px;
+    padding: 10px 5px;
+  }
+
+  #freeOptions button,
+  #customOptions button {
+    min-width: 48px;
+    min-height: 40px;
+    padding: 9px 12px;
+  }
+
+  #app #notes > .card {
+    padding: 15px;
+  }
+
+}
+
+
+/* ===== CLEAN ADMIN PANEL ===== */
+
+#adminPage {
+  display: none;
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 20px 14px 40px;
+}
+
+#adminPage .card {
+  background: #111827;
+  border: 1px solid #253248;
+  border-radius: 17px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.14);
+}
+
+#adminPage h2 {
+  color: #f1f5f9;
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+
+#adminPage h3 {
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+#adminPage h4 {
+  color: #bfdbfe;
+  font-size: 13px;
+}
+
+#adminPage p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#adminPage input,
+#adminPage textarea {
+  background: #0b1220;
+  color: #f1f5f9;
+  border: 1px solid #29364b;
+  border-radius: 11px;
+}
+
+#adminPage button {
+  border-radius: 11px;
+}
+
+#adminPage .primary {
+  background: #347ff0;
+  color: white;
+  border: 1px solid #347ff0;
+}
+
+#adminPage .secondary {
+  background: #1b2638;
+  color: #dbeafe;
+  border: 1px solid #2c3b52;
+}
+
+#adminPage .danger {
+  background: #2b171d;
+  color: #fda4af;
+  border: 1px solid #5a2935;
+}
+
+#adminPage hr {
+  border: none;
+  height: 1px;
+  background: #253248;
+  margin: 18px 0;
+}
+
+#adminPage #adminCountPreview,
+#adminPage #reductionCount {
+  background: #142238;
+  border: 1px solid #263d5b;
+  border-radius: 10px;
+  color: #93c5fd;
+  padding: 12px;
+}
+
+#adminPage #adminList .card {
+  background: #0d1523;
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: none;
+}
+
+#adminPage #rejectedList,
+#adminPage #reductionHistory {
+  overflow-wrap: anywhere;
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#adminPage #rejectedList p,
+#adminPage #reductionHistory p {
+  background: #0d1523;
+  border: 1px solid #202e43;
+  padding: 11px;
+  border-radius: 10px;
+}
+
+
+/* ADMIN DATA AREAS */
+
+#rejectedList,
+#reductionHistory,
+.history {
+  overflow-wrap: anywhere;
+  color: #b8c7dc;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#rejectedList p,
+#reductionHistory p,
+.history p {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.055);
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 25px 12px;
+  color: #7d8ca3;
+  font-size: 12px;
+}
+
+.footer span {
+  color: #93c5fd;
+}
+
+
+/* ===== MOBILE LAYOUT ===== */
+
+@media(max-width:480px) {
+
+  header {
+    padding: 10px 12px;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .logo {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-text h1 {
+    font-size: 12px;
+  }
+
+  .subtitle {
+    font-size: 9px;
+  }
+
+  .creator small {
+    font-size: 7px;
+  }
+
+  .creator strong {
+    font-size: 9px;
+  }
+
+  main,
+  #app {
+    padding: 15px 11px 30px;
+  }
+
+  .card {
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+  }
+
+  #adminPage {
+    padding: 13px 10px 30px;
+  }
+
+  #adminPage .card {
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+  }
+
+  button {
+    font-size: 13px;
+  }
+
+  .footer {
+    padding: 20px 10px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  }
+   #notes .note-card .note-date {
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  opacity: 0.65 !important;
+  margin-top: 6px !important;
+   }
+#adminList .card .simulation-items {
+  background: #171326 !important;
+  padding: 10px 16px !important;
+  border-radius: 12px !important;
+  margin-top: 10px !important;
+}
+
+#adminList .card .simulation-item {
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #393044 !important;
+  font-size: 14px !important;
+}
+
+#adminList .card .simulation-item:last-child {
+  border-bottom: none !important;
+}
+</style>
+</head>
+<body>
+<header>
+   <main>
+  <div class="header-inner">
+
+    <div class="brand">
+      <div class="logo">J</div>
+      <div class="brand-text">
+        <h1>Jack Gmail Tools</h1>
+        <div class="subtitle">Personal Notes & Workspace</div>
+      </div>
+    </div>
+
+    <div class="creator">
+      <small>PERSONAL SPACE</small>
+      <strong>✦ JACK ✦</strong>
+    </div>
+
+    <button
+      id="adminButtonBox"
+      onclick="openAdminPage()"
+      title="Admin"
+    >
+      ♛
+    </button>
+
+  </div>
+</header>
+<div id="status">Memuat...</div>
+<div id="login" class="login-panel">
+
+  <h2>Masuk</h2>
+  <p class="login-description">Masuk ke akun kamu.</p>
+
+  <div class="login-fields">
+
+    <div class="login-field">
+      <label>EMAIL</label>
+      <input id="email" type="email" placeholder="Masukkan email">
+    </div>
+
+    <div class="login-field">
+      <label>PASSWORD</label>
+      <input id="password" type="password" placeholder="Masukkan password">
+    </div>
+
+  </div>
+
+  <button class="login-main-button" onclick="login()">
+    Masuk
+  </button>
+
+  <div class="login-actions">
+    <button class="login-create-button" onclick="showSignup()">
+      Buat akun baru
+    </button>
+
+    <button class="login-forgot-button" onclick="sendPasswordReset()">
+      Lupa password?
+    </button>
+  </div>
+
+</div>
+
+<div id="signupBox" class="card"><h2 class="section-title">Buat akun baru ✦</h2><p class="description">Buat ruang pribadi untuk menyimpan catatanmu.</p>
+<input id="signupEmail" type="email" placeholder="Alamat email"><input id="signupPassword" type="password" placeholder="Buat password"><input id="signupConfirm" type="password" placeholder="Ulangi password">
+<button class="primary full" onclick="signup()">Daftar Sekarang →</button><button class="secondary full" onclick="showLogin()">← Kembali ke Login</button></div>
+<div id="resetBox" class="card"><h2 class="section-title">Password Baru 🔐</h2><p class="description">Buat password baru untuk akunmu.</p><input id="newPassword" type="password" placeholder="Password baru"><input id="confirmNewPassword" type="password" placeholder="Ulangi password baru"><button class="primary full" onclick="saveNewPassword()">Simpan Password Baru</button></div>
+
+<div id="app">  
+<div class="card"><h2 class="section-title">✦ Tulis sesuatu</h2><p class="description">Simpan catatan pribadi yang ingin kamu ingat.</p><input id="title" placeholder="Judul catatan"><textarea id="content" placeholder="Mulai menulis sesuatu..."></textarea>
+   <button class="primary" onclick="saveNote()">✦ Simpan Catatan</button>
+   <button class="secondary" onclick="cancelEdit()">Batal</button>
+</div>
+<div class="card merge-card">  
+  <h2 class="section-title">⚡ Generate Alamat Gmail</h2>  
+  <p class="description">Buat Alamat Gmail Mu.</p>   
+   <div style="display:flex;gap:10px;margin-bottom:15px">  
+    <button id="modeFree" class="mode-button active"  
+      onclick="showGenerateMode('free')">🎲 Bebas</button>  <button id="modeCustom" class="mode-button"  
+  onclick="showGenerateMode('custom')">⚙️ Custom</button>
+
+  </div>   
+   <div id="freeOptions" style="display:none;margin-top:15px">  
+    <p class="description">Jumlah Gmail Yang Mau Di Create:</p>  <div style="display:flex;gap:8px">  
+  <button class="primary" onclick="chooseGenerateAmount(5)">5</button>  
+  <button class="primary" onclick="chooseGenerateAmount(10)">10</button>  
+  <button class="primary" onclick="chooseGenerateAmount(15)">15</button>  
+</div>  
+
+<div id="freeGenerateButtons" style="display:none;margin-top:15px">  
+  <p class="description">Variasi:</p>  
+  <button class="primary full" onclick="generateFree(16)">⚡ Pendek (16 huruf)</button>  
+  <button class="primary full" onclick="generateFree(20)">✨ Panjang (20 huruf)</button>  
+</div>
+
+  </div>    <div id="customOptions" style="display:none;margin-top:15px">  
+    <p class="description">Jumlah Gmail Yang Mau Di Create:</p>  <div style="display:flex;gap:8px">  
+  <button class="primary" onclick="chooseGenerateAmount(5)">5</button>  
+  <button class="primary" onclick="chooseGenerateAmount(10)">10</button>  
+  <button class="primary" onclick="chooseGenerateAmount(15)">15</button>  
+</div>  
+
+<div id="customGenerateButtons" style="display:none;margin-top:15px">  
+  <input id="customSuffix" type="text" placeholder="Masukkan akhiran custom">  
+
+  <button class="secondary full" onclick="saveCustomSuffix()">💾 Simpan Custom</button>  
+  <button class="primary full" onclick="generateCustom(16)">⚡ Pendek (16 huruf)</button>  
+  <button class="primary full" onclick="generateCustom(20)">✨ Panjang (20 huruf)</button>  
+</div>
+
+  </div>    <input id="generateAmount" type="hidden">  
+  <div id="customStatus" class="description" style="margin-top:12px"></div>  
+</div>
+<div class="card merge-card"><h2 class="section-title">✦ Gabungkan semua teks email yang ada di catatanmu!</h2>
+   <p class="description">Mengambil alamat email yang tersimpan di catatan dan menampilkan daftar unik.</p>
+   <button class="primary full" onclick="mergeAllGmail()">✦ Gabungkan semua teks email yang ada di catatanmu!</button>
+   <div id="mergeResult" style="display:none;margin-top:15px"><div id="mergeCount" class="description"></div>
+      <textarea id="mergedEmails" readonly placeholder="Hasil gabungan muncul di sini..." style="min-height:220px"></textarea>
+      <button class="primary full" onclick="copyMergedEmails()">📋 Salin Daftar</button>
+      <button class="secondary full" onclick="saveMergedNote()">💾 Simpan sebagai Catatan Baru</button>
+      <button class="danger full" onclick="clearMergedEmails()">🗑️ Hapus Hasil Gabungan</button></div></div>  
+<p class="description" style="margin-left:5px">Semua catatan pribadimu.</p><div id="notes"></div>
+   <button class="danger full" onclick="deleteAllNotes()">🗑️ Hapus Semua Catatan</button>
+   <button class="danger full" onclick="logout()">Keluar dari Akun</button>  
+</div>  
+<div class="footer">Designed with <span>✦</span> Jack</div>  
+<script>
+const SUPABASE_URL="https://rqjfekjvbrhsiwhmzwsb.supabase.co";
+const SUPABASE_KEY="sb_publishable_HT_sp5dadZB_8CTGKdl4hw_yb07PgCi";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,editingId=null,recoveryMode=false;
+function openAdminPage(){
+
+  if(!currentUser){
+    alert("Silakan login terlebih dahulu!");
+    return;
+  }
+
+  if(!isAdminEmail(currentUser.email)){
+    alert("Akses ditolak!");
+    return;
+  }
+
+  sessionStorage.setItem("lastPage", "admin");
+
+  document.querySelector("header").style.display = "none";
+  document.getElementById("app").style.display = "none";
+  document.getElementById("adminPage").style.display = "block";
+
+  renderSimulationData();
+  updateSimulationCount();
+}
+function closeAdminPage(){
+  sessionStorage.removeItem("lastPage");
+
+  document.getElementById("adminPage").style.display = "none";
+  document.querySelector("header").style.display = "flex";
+  document.getElementById("app").style.display = "block";
+
+  loadNotes();
+}
+async function checkUser(){
+  const {data:{session}} = await db.auth.getSession();
+
+  currentUser = session?.user || null;
+
+  showPage();
+
+  await initAdminButton();
+}
+function showPage(){
+
+  const isLoggedIn = currentUser && !recoveryMode;
+
+  document.getElementById("status").style.display =
+    currentUser || recoveryMode ? "none" : "block";
+
+  document.getElementById("status").textContent =
+    "Silakan login.";
+
+  document.getElementById("login").style.display =
+    currentUser || recoveryMode ? "none" : "block";
+
+  document.getElementById("signupBox").style.display = "none";
+
+  document.getElementById("resetBox").style.display =
+    recoveryMode ? "block" : "none";
+
+  document.getElementById("app").style.display =
+    isLoggedIn ? "block" : "none";
+
+  document.querySelector("header").style.display =
+    isLoggedIn ? "flex" : "none";
+
+  const adminButton = document.getElementById("adminButtonBox");
+
+  if(adminButton){
+    adminButton.style.display =
+      isLoggedIn && isAdminEmail(currentUser.email)
+        ? "inline-block"
+        : "none";
+  }
+
+  const adminPage = document.getElementById("adminPage");
+
+  if(adminPage){
+    adminPage.style.display = "none";
+  }
+
+  if(isLoggedIn){
+
+    if(sessionStorage.getItem("lastPage") === "admin"
+       && isAdminEmail(currentUser.email)){
+
+      document.getElementById("app").style.display = "none";
+      document.querySelector("header").style.display = "none";
+
+      if(adminPage){
+        adminPage.style.display = "block";
+      }
+
+      renderSimulationData();
+      updateSimulationCount();
+
+    }else{
+      loadNotes();
+    }
+  }
+}
+function showSignup(){document.getElementById("login").style.display="none";document.getElementById("signupBox").style.display="block";}
+function showLogin(){document.getElementById("signupBox").style.display="none";document.getElementById("login").style.display="block";}
+async function signup(){
+const email=document.getElementById("signupEmail").value.trim(),password=document.getElementById("signupPassword").value,confirmPw=document.getElementById("signupConfirm").value;
+if(!email||!password||!confirmPw)return alert("Lengkapi semua kolom.");
+if(password.length<8)return alert("Password minimal 8 karakter.");
+if(password!==confirmPw)return alert("Konfirmasi password tidak sama.");
+const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
+if(error)return alert(error.message);
+if(data.session){currentUser=data.user;alert("Pendaftaran berhasil!");showPage();}
+else{alert("Pendaftaran berhasil. Silakan cek email jika konfirmasi diperlukan, lalu login.");document.getElementById("signupPassword").value="";document.getElementById("signupConfirm").value="";showLogin();}
+}
+  async function initAdminButton(){
+  const adminButton = document.getElementById("adminButtonBox");
+
+  if(!adminButton) return;
+
+  adminButton.style.display =
+    currentUser && isAdminEmail(currentUser.email)
+      ? "inline-block"
+      : "none";
+  }
+async function login(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    alert("Isi email dan password terlebih dahulu.");
+    return;
+  }
+
+  const {data, error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  currentUser = data.user;
+
+  showPage();
+}
+async function sendPasswordReset(){
+const email=document.getElementById("email").value.trim();if(!email)return alert("Masukkan email akun terlebih dahulu.");
+const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+if(error)return alert(error.message);alert("Link pemulihan dikirim. Periksa email kamu.");
+}
+async function saveNewPassword(){
+const pw=document.getElementById("newPassword").value,confirmPw=document.getElementById("confirmNewPassword").value;
+if(pw.length<8)return alert("Password minimal 8 karakter.");
+if(pw!==confirmPw)return alert("Konfirmasi password tidak sama.");
+const {error}=await db.auth.updateUser({password:pw});if(error)return alert(error.message);
+alert("Password berhasil diubah!");recoveryMode=false;showPage();
+}
+async function logout(){
+  sessionStorage.removeItem("lastPage");
+
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    alert("Gagal keluar: " + error.message);
+    return;
+  }
+
+  currentUser = null;
+  cancelEdit();
+  showPage();
+   }
+async function loadNotes(){
+  const {data,error}=await db.from("notes").select("*").order("created_at",{ascending:false});
+
+  if(error)return alert("Gagal memuat catatan: "+error.message);
+
+  const area=document.getElementById("notes");
+  area.innerHTML="";
+
+  if(!data||!data.length){
+    area.innerHTML='<div class="card empty">✦<br><br>Belum ada catatan.<br>Mulai tulis catatan pertamamu.</div>';
+    return;
+  }
+
+  data.forEach(note=>{
+    const box=document.createElement("div");
+    box.className="card note-card";
+
+    const h=document.createElement("h3");
+    h.className="note-title";
+    h.textContent=note.title||"(Tanpa judul)";
+
+    const p=document.createElement("div");
+    p.className="note";
+    p.textContent=note.content||"";
+
+    const date=document.createElement("div");
+    date.className="note-date";
+    date.textContent=note.created_at?new Date(note.created_at).toLocaleString("id-ID"):"";
+
+    const actions=document.createElement("div");
+    actions.className="note-actions";
+
+    const copy=document.createElement("button");
+    copy.textContent="📋 Salin";
+    copy.className="secondary";
+    copy.onclick=()=>copyNote(note);
+
+    const edit=document.createElement("button");
+    edit.textContent="✎ Edit";
+    edit.className="secondary";
+    edit.onclick=()=>editNote(note);
+
+    const del=document.createElement("button");
+    del.textContent="✕ Hapus";
+    del.className="danger";
+    del.onclick=()=>deleteNote(note.id);
+
+    actions.append(copy,edit,del);
+    box.append(h,p,date,actions);
+    area.appendChild(box);
+  });
+}
+   async function copyNote(note){
+  const text = (note.title ? note.title + "\n\n" : "") + (note.content || "");
+
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("Catatan berhasil disalin!");
+  }catch(error){
+    const textarea=document.createElement("textarea");
+    textarea.value=text;
+    textarea.style.position="fixed";
+    textarea.style.opacity="0";
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    document.execCommand("copy");
+    textarea.remove();
+
+    alert("Catatan berhasil disalin!");
+  }
+   }
+async function saveNote(){
+const title=document.getElementById("title").value.trim(),content=document.getElementById("content").value.trim();
+if(!title&&!content)return alert("Catatan masih kosong.");
+let result;
+if(editingId)result=await db.from("notes").update({title,content}).eq("id",editingId);
+else result=await db.from("notes").insert({title,content,user_id:currentUser.id});
+if(result.error)return alert(result.error.message);cancelEdit();loadNotes();
+}
+function editNote(note){editingId=note.id;document.getElementById("title").value=note.title||"";document.getElementById("content").value=note.content||"";window.scrollTo({top:0,behavior:"smooth"});}
+function cancelEdit(){editingId=null;document.getElementById("title").value="";document.getElementById("content").value="";}
+async function deleteNote(id){if(!confirm("Hapus catatan ini?"))return;const {error}=await db.from("notes").delete().eq("id",id);if(error)return alert(error.message);loadNotes();}
+async function deleteAllNotes(){if(!currentUser)return; if(!confirm("Yakin hapus SEMUA catatan milik akunmu? Tindakan ini tidak bisa dibatalkan."))return;const {error}=await db.from("notes").delete().eq("user_id",currentUser.id);if(error)return alert(error.message);loadNotes();}
+async function mergeAllGmail(){
+const {data,error}=await db.from("notes").select("title,content").order("created_at",{ascending:true});if(error)return alert("Gagal mengambil catatan: "+error.message);
+const text=(data||[]).map(n=>(n.title|| "")+"\n"+(n.content||"")).join("\n");
+const matches=text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)||[];
+const unique=[...new Set(matches.map(e=>e.toLowerCase()))];
+if(!unique.length)return alert("Tidak ditemukan alamat email di catatanmu.");
+document.getElementById("mergedEmails").value=unique.join("\n");
+document.getElementById("mergeCount").textContent="Berhasil menggabungkan "+unique.length+" alamat email unik.";
+document.getElementById("mergeResult").style.display="block";
+document.getElementById("mergeResult").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function clearMergedEmails(){if(!confirm("Hapus hasil gabungan yang tampil?"))return;document.getElementById("mergedEmails").value="";document.getElementById("mergeCount").textContent="Hasil dikosongkan.";document.getElementById("mergeResult").style.display="block";}
+async function copyMergedEmails(){const text=document.getElementById("mergedEmails").value;if(!text)return alert("Belum ada hasil untuk disalin.");try{await navigator.clipboard.writeText(text);alert("Daftar berhasil disalin!");}catch(e){const area=document.getElementById("mergedEmails");area.focus();area.select();alert("Silakan salin teks yang sudah dipilih.");}}
+async function saveMergedNote(){const content=document.getElementById("mergedEmails").value;if(!content)return alert("Hasil gabungan kosong.");const {error}=await db.from("notes").insert({title:"Hasil Gabungan Email",content,user_id:currentUser.id});if(error)return alert(error.message);alert("Hasil disimpan ke catatan.");loadNotes();}
+function showGenerateMode(mode){
+  document.getElementById("freeOptions").style.display =
+    mode === "free" ? "block" : "none";
+
+  document.getElementById("customOptions").style.display =
+    mode === "custom" ? "block" : "none";
+
+  document.getElementById("freeGenerateButtons").style.display = "none";
+  document.getElementById("customGenerateButtons").style.display = "none";
+
+  document.getElementById("generateAmount").value = "";
+  document.getElementById("customStatus").textContent = "";
+
+  document.getElementById("modeFree").classList.toggle("active", mode === "free");
+  document.getElementById("modeCustom").classList.toggle("active", mode === "custom");
+}
+function chooseGenerateAmount(amount){
+document.getElementById("generateAmount").value=amount;
+const free=document.getElementById("freeOptions").style.display==="block";
+document.getElementById("freeGenerateButtons").style.display=free?"block":"none";
+document.getElementById("customGenerateButtons").style.display=free?"none":"block";
+document.getElementById("customStatus").textContent="Jumlah alamat gmail dipilih: "+amount;
+}
+function saveCustomSuffix(){
+  const s = document.getElementById("customSuffix").value.trim()
+    .replace(/[^a-zA-Z0-9]/g, "");
+
+  if(!s) return alert("Masukkan akhiran custom!");
+
+  localStorage.setItem("customSuffix", s);
+  alert("Akhiran tersimpan: " + s);
+}
+function demoAmount(){const n=Number(document.getElementById("generateAmount").value);if(![5,10,15].includes(n)){alert("Pilih jumlah 5, 10, atau 15 terlebih dahulu.");return null;}return n;}
+function makeDemoNames(amount, length = 16, suffix = ""){
+  const vowels = "aiueo";
+  const consonants = "bcdfghjklmnpqrstvwxyz";
+
+  function pick(chars){
+    return chars[Math.floor(Math.random() * chars.length)];
+  }
+
+  function makeName(len){
+    let name = "";
+    while(name.length < len){
+      name += pick(consonants);
+      if(name.length < len) name += pick(vowels);
+    }
+    return name.slice(0, len);
+  }
+
+  const set = new Set();
+
+  while(set.size < amount){
+    const username = makeName(length - suffix.length) + suffix;
+    set.add(username + "@gmail.com");
+  }
+
+  return [...set];
+}
+
+async function saveDemoList(list,title){if(!currentUser)return alert("Silakan login.");const {error}=await db.from("notes").insert({title,content:list.join("\n"),user_id:currentUser.id});if(error)return alert("Gagal menyimpan: "+error.message);document.getElementById("customStatus").textContent=list.length+" alamat gmail tersimpan di catatan.";loadNotes();}
+async function generateFree(length){
+  const n = demoAmount();
+  if(n === null) return;
+
+  const list = makeDemoNames(n, length);
+
+  await saveDemoList(
+    list,
+    "Generate Alamat Gmail— " + length + " huruf (" + n + ")"
+  );
+}
+
+async function generateCustom(length){
+  const n = demoAmount();
+  if(n === null) return;
+
+  const suffix = document.getElementById("customSuffix")
+    .value.trim().replace(/[^a-zA-Z0-9]/g, "");
+
+  if(!suffix) return alert("Masukkan akhiran custom!");
+
+  if(suffix.length >= length)
+    return alert("Akhiran terlalu panjang untuk variasi ini!");
+
+  const list = makeDemoNames(n, length, suffix);
+
+  await saveDemoList(
+    list,
+    "Generate Alamat Gmail — " + suffix + " (" + n + ")"
+  );
+  }
+document.getElementById("customSuffix").value =
+  localStorage.getItem("customSuffix") || "";
+
+// AUTH: pulihkan sesi saat refresh, lalu update jika status berubah
+db.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user || null;
+  recoveryMode = event === "PASSWORD_RECOVERY";
+
+  // Callback auth bisa muncul sebelum HTML adminPage selesai dimuat.
+  if (document.getElementById("adminPage")) {
+    showPage();
+  }
+});
+
+// Inisialisasi UI setelah seluruh HTML selesai dimuat.
+document.addEventListener("DOMContentLoaded", async function () {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    console.error("Gagal memulihkan sesi:", error.message);
+  }
+
+  currentUser = data?.session?.user || null;
+  showPage();
+});
+  //SOUND EFFECT KLIK
+let clickAudioCtx;
+
+document.addEventListener("click", function(event) {
+  if (!event.target.closest("button")) return;
+
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioCtx) return;
+
+    if (!clickAudioCtx) {
+      clickAudioCtx = new AudioCtx();
+    }
+
+    if (clickAudioCtx.state === "suspended") {
+      clickAudioCtx.resume();
+    }
+
+    const now = clickAudioCtx.currentTime;
+
+    const osc = clickAudioCtx.createOscillator();
+    const gain = clickAudioCtx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(950, now);
+    osc.frequency.exponentialRampToValueAtTime(520, now + 0.055);
+
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+    osc.connect(gain);
+    gain.connect(clickAudioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.08);
+
+    if (navigator.vibrate) {
+      navigator.vibrate(18);
+    }
+
+  } catch (err) {
+    console.log("Sound error:", err);
+  }
+});
+  // ===============================
+// RUANG ADMIN
+// ===============================
+
+// GANTI dengan email akun kamu sendiri
+const ADMIN_EMAILS = [
+  "kyyaja810@gmail.com",
+  "nopalinduken@gmail.com"
+];
+
+function isAdminEmail(email) {
+  return ADMIN_EMAILS.includes(
+    String(email || "").toLowerCase().trim()
+  );
+}
+let adminData = JSON.parse(
+  localStorage.getItem("adminData") || "[]"
+);
+
+let adminOpen = false;
+
+async function isAdmin(){
+  const { data } = await db.auth.getUser();
+  return isAdminEmail(data?.user?.email);
+}
+
+async function toggleAdmin(){
+
+  if(!(await isAdmin())){
+    alert("Akses ditolak! Khusus administrator.");
+    return;
+  }
+
+  adminOpen = !adminOpen;
+
+  document.getElementById("adminRoom").style.display =
+    adminOpen ? "block" : "none";
+
+  if(adminOpen){
+    renderAdminData();
+  }
+}
+
+function saveAdminData(){
+  localStorage.setItem(
+    "adminData",
+    JSON.stringify(adminData)
+  );
+
+  renderAdminData();
+}
+
+async function addAdminPerson(){
+
+  if(!(await isAdmin())){
+    return alert("Akses ditolak!");
+  }
+
+  const name =
+    document.getElementById("adminName").value.trim();
+
+  const amount =
+    Number(document.getElementById("adminAmount").value);
+
+  if(!name){
+    return alert("Masukkan nama!");
+  }
+
+  if(amount < 1 || !Number.isInteger(amount)){
+    return alert("Jumlah harus valid!");
+  }
+
+  adminData.push({
+    id: Date.now(),
+    name,
+    total: amount,
+    processed: 0,
+    history: []
+  });
+
+  document.getElementById("adminName").value = "";
+  document.getElementById("adminAmount").value = "";
+
+  saveAdminData();
+}
+
+async function updateAdminPerson(id){
+
+  if(!(await isAdmin())){
+    return alert("Akses ditolak!");
+  }
+
+  const person = adminData.find(x => x.id === id);
+  if(!person) return;
+
+  const amount = Number(
+    document.getElementById("process_" + id).value
+  );
+
+  const remaining = person.total - person.processed;
+
+  if(!Number.isInteger(amount) || amount < 1){
+    return alert("Masukkan jumlah yang valid!");
+  }
+
+  if(amount > remaining){
+    return alert("Jumlah melebihi sisa!");
+  }
+
+  person.processed += amount;
+
+  person.history.push({
+    amount,
+    date: new Date().toLocaleString("id-ID")
+  });
+
+  saveAdminData();
+}
+
+async function deleteAdminPerson(id){
+
+  if(!(await isAdmin())){
+    return alert("Akses ditolak!");
+  }
+
+  if(!confirm("Hapus catatan ini?")) return;
+
+  adminData = adminData.filter(x => x.id !== id);
+
+  saveAdminData();
+}
+
+function renderAdminData(){
+
+  const container =
+    document.getElementById("adminList");
+
+  if(!container || !adminOpen) return;
+
+  container.innerHTML = "";
+
+  adminData.forEach(person => {
+
+    const remaining =
+      person.total - person.processed;
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.marginTop = "12px";
+
+    card.innerHTML = `
+      <h3></h3>
+
+      <p>Jumlah awal: ${person.total}</p>
+
+      <p>Sudah diproses: ${person.processed}</p>
+
+      <p>Sisa: <b>${remaining}</b></p>
+
+      <input
+        type="number"
+        id="process_${person.id}"
+        min="1"
+        max="${remaining}"
+        placeholder="Jumlah diproses"
+      >
+
+      <button class="full"
+        onclick="updateAdminPerson(${person.id})">
+        Proses Pengurangan
+      </button>
+
+      <h4>Riwayat</h4>
+
+      <div class="history"></div>
+
+      <button class="danger full"
+        onclick="deleteAdminPerson(${person.id})">
+        Hapus Catatan
+      </button>
+    `;
+
+    card.querySelector("h3").textContent = person.name;
+
+    const history = card.querySelector(".history");
+
+    person.history.forEach(h => {
+      const p = document.createElement("p");
+      p.textContent = `− ${h.amount} | ${h.date}`;
+      history.appendChild(p);
+    });
+
+    container.appendChild(card);
+  });
+}
+  async function initAdminButton(){
+  if(await isAdmin()){
+    document.getElementById("adminButtonBox").style.display =
+      "block";
+  }
+}
+
+</script>
+<!-- HALAMAN ADMIN -->
+<div id="adminPage" style="display:none;padding:15px">
+  <div class="card">
+
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h2>♛ Admin Panel</h2>
+      <button onclick="closeAdminPage()" style="width:40px">←</button>
+    </div>
+
+    <p class="description">Ruang administrasi pribadi</p>
+    <hr>
+
+    <h3>Tambahkan List Gmail Penyetor</h3>
+
+    <input
+      id="adminName"
+      type="text"
+      placeholder="Nama penyetor"
+    >
+
+    <textarea
+      id="adminListInput"
+      rows="6"
+      placeholder="Masukkan List Gmail Perbaris..."
+    ></textarea>
+
+    <div id="adminCountPreview">Jumlah Gmail: 0</div>
+    <!-- DI DALAM ADMIN PANEL -->
+
+  <!-- Administrasi penyimpanan -->
+  <div id="administration">
+    <!-- storage penyetor -->
+  </div>
+
+  <!-- Pengurangan data simulasi -->
+  <div id="simulationReduction">
+    <!-- textarea pengurangan -->
+    <!-- tombol proses -->
+  </div>
+
+  <!-- Data simulasi yang ditolak -->
+  <div id="simulationRejected">
+  </div>
+
+  <!-- Riwayat pengurangan -->
+  <div id="simulationHistory">
+  </div>
+
+</div>
+
+<button class="full" onclick="saveSimulationData()">
+  + Simpan List Gmail 
+</button>
+<!-- PENGURANGAN DATA SIMULASI -->
+<div class="card">
+  <h3>🪧Penolakan Gmail</h3>
+
+  <textarea
+    id="reductionInput"
+    rows="6"
+    placeholder="Masukkan gmail yang ingin anda tolak..."
+  ></textarea>
+
+  <p id="reductionCount">Jumlah Gmail Yang Mau Ditolak: 0</p>
+
+  <button class="danger" onclick="processReduction()">
+    Kurangi Data
+  </button>
+</div>
+  <!-- TOMBOL HAPUS RIWAYAT -->
+<div class="card">
+  <button class="danger" onclick="clearAllReductionHistory()">
+    🗑️ Hapus Semua Riwayat
+  </button>
+</div>
+<!-- DATA DITOLAK -->
+<div class="card">
+  <h3>📋 Gmail Ditolak</h3>
+  <div id="rejectedList">
+    <p>Belum ada data gmail yang ditolak.</p>
+  </div>
+</div>
+
+<!-- RIWAYAT -->
+<div class="card">
+  <h3>📜 Riwayat Pengurangan Gmail</h3>
+  <div id="reductionHistory">
+    <p>Belum ada riwayat pengurangan gmail.</p>
+  </div>
+</div>
+    <div id="adminList"></div>
+
+  </div>
+</div>
+  <div id="adminPanel">
+  </main>
+<script>
+function getSimulationInput() {
+  return document.getElementById("adminListInput");
+}
+
+function updateSimulationCount() {
+  const input = getSimulationInput();
+  const preview = document.getElementById("adminCountPreview");
+
+  if (!input || !preview) return;
+
+  const total = input.value
+    .split("\n")
+    .filter(x => x.trim() !== "").length;
+
+  preview.textContent = "Jumlah Gmail: " + total;
+}
+
+document.addEventListener("input", function(e) {
+  if (e.target.id === "adminListInput") {
+    updateSimulationCount();
+  }
+});
+
+function saveSimulationData() {
+  const name = document.getElementById("adminName").value.trim();
+  const input = getSimulationInput();
+
+  if (!input) return alert("Kolom data tidak ditemukan!");
+
+  const items = input.value
+    .split("\n")
+    .map(x => x.trim())
+    .filter(x => x.length > 0);
+
+  if (!name || items.length === 0) {
+    alert("Nama dan data wajib diisi!");
+    return;
+  }
+
+  if (!items.every(x => /^TEST-\d+$/i.test(x))) {
+    alert("Gunakan ID simulasi TEST, contoh TEST-001!");
+    return;
+  }
+
+  const records = JSON.parse(
+    localStorage.getItem("simulationRecords") || "[]"
+  );
+
+  records.push({
+    id: Date.now(),
+    name: name,
+    items: items,
+    total: items.length
+  });
+
+  localStorage.setItem(
+    "simulationRecords",
+    JSON.stringify(records)
+  );
+
+  document.getElementById("adminName").value = "";
+  input.value = "";
+  updateSimulationCount();
+
+  renderSimulationData();
+
+  alert("Data simulasi berhasil disimpan!");
+}
+
+function renderSimulationData() {
+  const container = document.getElementById("adminList");
+  if (!container) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("simulationRecords") || "[]"
+  );
+
+  container.innerHTML = records.map(r => `
+    <div class="card">
+      <h3>${escapeSimulationHTML(r.name)}</h3>
+      <p>Jumlah data: ${r.total}</p>
+      <button class="danger"
+        onclick="deleteSimulationData(${r.id})">
+        Hapus Data
+      </button>
+    </div>
+  `).join("");
+}
+
+function escapeSimulationHTML(value) {
+  const div = document.createElement("div");
+  div.textContent = value;
+  return div.innerHTML;
+}
+
+function deleteSimulationData(id) {
+  if (!confirm("Hapus data simulasi ini?")) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("simulationRecords") || "[]"
+  ).filter(r => r.id !== id);
+
+  localStorage.setItem(
+    "simulationRecords",
+    JSON.stringify(records)
+  );
+
+  renderSimulationData();
+}
+
+function escapeSimulationHTML(value) {
+  const div = document.createElement("div");
+  div.textContent = value;
+  return div.innerHTML;
+}
+
+function processReduction() {
+  const input = document.getElementById("reductionInput");
+
+  const items = input.value
+    .split("\n")
+    .map(x => x.trim())
+    .filter(x => x !== "");
+
+  if (items.length === 0) {
+    alert("Masukkan data terlebih dahulu!");
+    return;
+  }
+
+  if (!confirm("Proses " + items.length + " data?")) {
+    return;
+  }
+
+  const records = JSON.parse(
+    localStorage.getItem("simulationRecords") || "[]"
+  );
+
+  const rejected = JSON.parse(
+    localStorage.getItem("rejectedSimulationData") || "[]"
+  );
+
+  const history = JSON.parse(
+    localStorage.getItem("simulationReductionHistory") || "[]"
+  );
+
+  const found = [];
+  const notFound = [];
+
+  items.forEach(item => {
+    let owner = null;
+    let index = -1;
+
+    for (const record of records) {
+      index = record.items.findIndex(
+        x => x.trim().toLowerCase() === item.toLowerCase()
+      );
+
+      if (index !== -1) {
+        owner = record;
+        break;
+      }
+    }
+
+    if (owner) {
+      const removed = owner.items.splice(index, 1)[0];
+      owner.total = owner.items.length;
+
+      const entry = {
+        item: removed,
+        owner: owner.name,
+        date: new Date().toLocaleString("id-ID")
+      };
+
+      found.push(entry);
+      rejected.push(entry);
+    } else {
+      notFound.push(item);
+    }
+  });
+
+  localStorage.setItem(
+    "simulationRecords",
+    JSON.stringify(records)
+  );
+
+  localStorage.setItem(
+    "rejectedSimulationData",
+    JSON.stringify(rejected)
+  );
+
+  history.unshift({
+    date: new Date().toLocaleString("id-ID"),
+    totalInput: items.length,
+    found: found,
+    notFound: notFound
+  });
+
+  localStorage.setItem(
+    "simulationReductionHistory",
+    JSON.stringify(history)
+  );
+
+  input.value = "";
+
+  document.getElementById("reductionCount").textContent =
+    "Jumlah data: 0";
+
+  renderSimulationData();
+  renderRejectedData();
+  renderReductionHistory();
+
+  alert(
+    "Selesai!\nData ditemukan: " + found.length +
+    "\nTidak ditemukan: " + notFound.length
+  );
+}
+
+function saveSimulationData() {
+  const name = document.getElementById("adminName").value.trim();
+  const input = document.getElementById("adminListInput");
+
+  const items = input.value
+    .split("\n")
+    .map(x => x.trim())
+    .filter(x => x.length > 0);
+
+  if (!name || items.length === 0) {
+    alert("Nama dan data wajib diisi!");
+    return;
+  }
+
+  const records = JSON.parse(
+    localStorage.getItem("simulationRecords") || "[]"
+  );
+
+  records.push({
+    id: Date.now(),
+    name: name,
+    items: items,
+    total: items.length
+  });
+
+  localStorage.setItem(
+    "simulationRecords",
+    JSON.stringify(records)
+  );
+
+  document.getElementById("adminName").value = "";
+  input.value = "";
+
+  updateSimulationCount();
+  renderSimulationData();
+
+  alert("Data berhasil disimpan!");
+}
+
+function renderSimulationData() {
+  const container = document.getElementById("adminList");
+
+  const records = JSON.parse(
+    localStorage.getItem("simulationRecords") || "[]"
+  );
+
+  container.innerHTML = records.map(r => `
+    <div class="card">
+      <h3>${escapeSimulationHTML(r.name)}</h3>
+
+      <p>Jumlah data: ${r.total}</p>
+
+      <div class="simulation-items">
+        ${r.items.map((item, index) => `
+          <div class="simulation-item">
+            ${index + 1}. ${escapeSimulationHTML(item)}
+          </div>
+        `).join("")}
+      </div>
+
+      <button class="danger"
+        onclick="deleteSimulationData(${r.id})">
+        Hapus Data
+      </button>
+    </div>
+  `).join("");
+}
+
+function deleteSimulationData(id) {
+  if (!confirm("Hapus data simulasi ini?")) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("simulationRecords") || "[]"
+  ).filter(r => r.id !== id);
+
+  localStorage.setItem("simulationRecords", JSON.stringify(records));
+  renderSimulationData();
+}
+  function renderRejectedData() {
+  const container = document.getElementById("rejectedList");
+  if (!container) return;
+
+  const data = JSON.parse(
+    localStorage.getItem("rejectedSimulationData") || "[]"
+  );
+
+  if (data.length === 0) {
+    container.innerHTML = "<p>Belum ada data.</p>";
+    return;
+  }
+
+  // Kelompokkan berdasarkan penyetor dan waktu pengurangan
+  const groups = {};
+
+  data.forEach(r => {
+    const key = (r.owner || "-") + "|" + (r.date || "-");
+
+    if (!groups[key]) {
+      groups[key] = {
+        owner: r.owner || "-",
+        date: r.date || "-",
+        items: []
+      };
+    }
+
+    groups[key].items.push(r.item);
+  });
+
+  container.innerHTML = Object.values(groups).map(group => `
+    <div class="card">
+      <h3>${escapeSimulationHTML(group.owner)}</h3>
+
+      <p>Jumlah data ditolak: ${group.items.length}</p>
+
+      <div class="simulation-items">
+        ${group.items.map((item, index) => `
+          <div class="simulation-item">
+            ${index + 1}. ${escapeSimulationHTML(item || "")}
+          </div>
+        `).join("")}
+      </div>
+
+      <small class="rejected-date">
+        Waktu: ${escapeSimulationHTML(group.date)}
+      </small>
+    </div>
+  `).join("");
+  }
+
+function renderReductionHistory() {
+  const container = document.getElementById("reductionHistory");
+  if (!container) return;
+
+  const history = JSON.parse(
+    localStorage.getItem("simulationReductionHistory") || "[]"
+  );
+
+  if (history.length === 0) {
+    container.innerHTML = "<p>Belum ada riwayat.</p>";
+    return;
+  }
+
+  container.innerHTML = history.slice().reverse().map((h, i) => `
+    <div class="card" style="padding:14px;margin-bottom:10px">
+
+      <h4 style="margin:0 0 10px">
+        Pengurangan #${history.length - i}
+      </h4>
+
+      <div style="
+        display:flex;
+        flex-direction:column;
+        gap:5px;
+        font-size:14px;
+      ">
+        <div>Input: <b>${h.totalInput || 0}</b></div>
+
+        <div>Data ditemukan: <b>${h.found ? h.found.length : 0}</b></div>
+
+        <div>Data tidak ditemukan: <b>${h.notFound ? h.notFound.length : 0}</b></div>
+
+        <div style="
+          font-size:11px;
+          opacity:0.65;
+          margin-top:5px;
+        ">
+          ${escapeSimulationHTML(h.date || "-")}
+        </div>
+      </div>
+
+    </div>
+  `).join("");
+}
+
+
+// Jalankan saat halaman dibuka
+renderRejectedData();
+renderReductionHistory();
+  document.addEventListener("DOMContentLoaded", function() {
+  const input = document.getElementById("reductionInput");
+  const count = document.getElementById("reductionCount");
+
+  if (!input || !count) return;
+
+  function updateCount() {
+    const total = input.value
+      .split(/\r?\n/)
+      .filter(line => line.trim() !== "").length;
+
+    count.innerText = "Jumlah data: " + total;
+  }
+
+  input.addEventListener("input", updateCount);
+  updateCount();
+});
+  function clearAllReductionHistory() {
+  if (!confirm("Yakin ingin menghapus semua Data Ditolak dan Riwayat Pengurangan?")) {
+    return;
+  }
+
+  localStorage.removeItem("rejectedSimulationData");
+  localStorage.removeItem("simulationReductionHistory");
+
+  renderRejectedData();
+  renderReductionHistory();
+
+  alert("Semua riwayat berhasil dihapus!");
+  }
+</script>
+</body>
+  </html>
