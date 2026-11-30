@@ -1157,12 +1157,17 @@ alert("Password berhasil diubah!");recoveryMode=false;showPage();
 async function logout(){
   sessionStorage.removeItem("lastPage");
 
-  await db.auth.signOut();
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    alert("Gagal keluar: " + error.message);
+    return;
+  }
 
   currentUser = null;
   cancelEdit();
   showPage();
-}
+   }
 async function loadNotes(){
   const {data,error}=await db.from("notes").select("*").order("created_at",{ascending:false});
 
