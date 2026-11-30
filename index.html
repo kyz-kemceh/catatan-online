@@ -1221,7 +1221,7 @@ async function loadNotes(){
   });
 }
    async function copyNote(note){
-  const text = (note.title ? note.title + "\n\n" : "") + (note.content || "");
+  const text = note.content || "";
 
   try{
     await navigator.clipboard.writeText(text);
